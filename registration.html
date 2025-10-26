@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Learn - Registration</title>
+    <link rel="stylesheet" href="register.css" />
+  </head>
+
+  <body>
+    <div class="login-wrapper">
+      <!-- Left Section: Image -->
+      <div class="login-image">
+        <img src="/login img.png" alt="Learning illustration" />
+      </div>
+
+      <!-- Right Section: Registration Form -->
+      <div class="login-box">
+        <div class="logo">
+          <img src="/logo.png" alt="Quick Learn Logo" />
+        </div>
+
+        <h2>Create Your Account ✨</h2>
+        <p>Join <b>Quick Learn</b> and start your learning journey today!</p>
+
+        <form id="registerForm">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+          />
+
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@gmail.com"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            required
+          />
+
+          <label for="confirm-password">Confirm Password</label>
+          <input
+            type="password"
+            id="confirm-password"
+            name="confirm-password"
+            placeholder="Confirm your password"
+            required
+          />
+
+          <button type="submit">Register</button><br><hr>
+
+          <button
+            type="button"
+            class="login-btn"
+            onclick="window.location.href='loginform.html'"
+          >
+            Login
+          </button>
+
+          <div class="register-link">
+            <p>
+              Already have an account?
+              <a href="loginform.html">Login here</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Redirect if already logged in
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (currentUser) window.location.href = "dashboard.html";
+
+      // Handle Registration
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const name = document.getElementById("name").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value.trim();
+          const confirmPassword = document
+            .getElementById("confirm-password")
+            .value.trim();
+
+          if (password !== confirmPassword) {
+            alert("Passwords do not match. Please try again.");
+            return;
+          }
+
+          let users = JSON.parse(localStorage.getItem("users")) || [];
+          const existingUser = users.find((u) => u.email === email);
+          if (existingUser) {
+            alert("Email already registered. Please log in instead.");
+            window.location.href = "loginform.html";
+            return;
+          }
+
+          const newUser = {
+            name,
+            email,
+            password,
+            progress: 0,
+            courses: [
+              { title: "HTML Basics", totalVideos: 20, watchedVideos: 15 },
+              { title: "CSS Advanced", totalVideos: 10, watchedVideos: 10 },
+            ],
+          };
+
+          users.push(newUser);
+          localStorage.setItem("users", JSON.stringify(users));
+          localStorage.setItem("currentUser", JSON.stringify(newUser));
+
+          alert(
+            `Welcome, ${name}! Your account has been created successfully.`
+          );
+          window.location.href = "dashboard.html";
+        });
+    </script>
+  </body>
+</html>

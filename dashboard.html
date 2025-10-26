@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quick Learn Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="logo.png" alt="Quick learn" />
+          <h2>Smart Mind</h2>
+          <p><em>...QUICK GROWTH.....</em></p>
+        </div>
+
+        <nav class="menu">
+          <a href="dashboard.html" class="active">Dashboard</a>
+          <a href="my course.html">My Courses</a>
+          <a href="libary.html">Library</a>
+          <a href="assignments.html">Assignments</a>
+          <a href="seekhelp.html">Seek Open Help</a>
+          <a href="#">Support</a>
+          <a href="#">Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="header">
+          <div>
+            <h1>📘 Quick Learn Dashboard</h1>
+            <h2>Welcome, <span id="userName"></span>!</h2>
+            <br />
+            <p>Your progress: <span id="progress"></span>% complete.</p>
+          </div>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <!-- Stats Section -->
+        <section class="stats">
+          <div class="card">
+            <h3>Ongoing Course</h3>
+            <p class="value" id="ongoingCourses">0</p>
+          </div>
+          <div class="card">
+            <h3>Pending Lessons</h3>
+            <p class="value" id="pendingLessons">0</p>
+          </div>
+          <div class="card">
+            <h3>Assignments Completed</h3>
+            <p class="value" id="assignmentsCompleted">0</p>
+          </div>
+          <div class="card">
+            <h3>Overall Performance</h3>
+            <p class="value" id="overallPerformance">0%</p>
+            <div class="progress-bar">
+              <div class="progress" id="progressBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lessons Section -->
+        <section class="lessons">
+          <h2>Today's Lessons</h2>
+          <p>There are no lessons for today.</p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Check for current user
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+      if (!currentUser) {
+        // If not logged in, redirect to login
+        window.location.href = "loginform.html";
+      } else {
+        document.getElementById("userName").textContent = currentUser.name;
+        document.getElementById("progress").textContent = currentUser.progress;
+
+        // Calculate and display dynamic stats
+        const courses = currentUser.courses || [];
+        let ongoingCourses = 0;
+        let pendingLessons = 0;
+        let assignmentsCompleted = 0;
+        let totalVideos = 0;
+        let totalWatched = 0;
+
+        courses.forEach((course) => {
+          if (course.watchedVideos < course.totalVideos) {
+            ongoingCourses++;
+          }
+          pendingLessons += course.totalVideos - course.watchedVideos;
+          assignmentsCompleted += course.watchedVideos;
+          totalVideos += course.totalVideos;
+          totalWatched += course.watchedVideos;
+        });
+
+        const overallPerformance =
+          totalVideos > 0 ? ((totalWatched / totalVideos) * 100).toFixed(2) : 0;
+
+        document.getElementById("ongoingCourses").textContent = ongoingCourses;
+        document.getElementById("pendingLessons").textContent = pendingLessons;
+        document.getElementById("assignmentsCompleted").textContent =
+          assignmentsCompleted;
+        document.getElementById("overallPerformance").textContent =
+          overallPerformance + "%";
+        document.getElementById("progressBar").style.width =
+          overallPerformance + "%";
+      }
+
+      function logout() {
+        localStorage.removeItem("currentUser");
+        window.location.href = "loginform.html";
+      }
+
+      function saveProgress(lessonNumber) {
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        currentUser.progress = lessonNumber;
+
+        // Update users list
+        const index = users.findIndex((u) => u.email === currentUser.email);
+        if (index !== -1) users[index] = currentUser;
+
+        // Save everything
+        localStorage.setItem("users", JSON.stringify(users));
+        localStorage.setItem("currentUser", JSON.stringify(currentUser));
+      }
+    </script>
+  </body>
+</html>

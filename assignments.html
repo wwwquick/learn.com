@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quick Learn - Assignments</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="assignments.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="logo.png" alt="Quick learn" />
+          <h2>Smart Mind</h2>
+          <p><em>...QUICK GROWTH.....</em></p>
+        </div>
+
+        <nav class="menu">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="my course.html">My Courses</a>
+          <a href="libary.html">Library</a>
+          <a href="assignments.html" class="active">Assignments</a>
+          <a href="seekhelp.html">Seek Open Help</a>
+          <a href="#">Support</a>
+          <a href="#">Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="header">
+          <div>
+            <h1>📝 Assignments</h1>
+            <p>Complete assignments to reinforce your learning</p>
+          </div>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <!-- Assignment Stats -->
+        <section class="assignment-stats">
+          <div class="stat-card">
+            <h3>Pending Assignments</h3>
+            <p class="stat-number" id="pendingAssignments">3</p>
+          </div>
+        </section>
+
+        <!-- Assignment Tabs -->
+        <section class="assignment-tabs">
+          <button class="tab-btn active" onclick="showTab('pending')">
+            Pending
+          </button>
+          <button class="tab-btn" onclick="showTab('completed')">
+            Completed
+          </button>
+          <button class="tab-btn" onclick="showTab('overdue')">Overdue</button>
+        </section>
+
+        <!-- Pending Assignments -->
+        <section id="pending-assignments" class="assignments-section">
+          <div class="assignment-card">
+            <div class="assignment-header">
+              <h3>HTML Structure Assignment</h3>
+              <span class="due-date" id="due-date-1"></span>
+            </div>
+            <p>
+              Create a complete HTML page structure with proper semantic
+              elements.
+            </p>
+            <div class="assignment-meta">
+              <span class="course-tag">HTML Basics</span>
+              <span class="points">50 points</span>
+            </div>
+            <button
+              class="start-btn"
+              onclick="startAssignment('html-structure')"
+            >
+              Start Assignment
+            </button>
+          </div>
+
+          <div class="assignment-card">
+            <div class="assignment-header">
+              <h3>CSS Flexbox Layout</h3>
+              <span class="due-date" id="due-date-2"></span>
+            </div>
+            <p>Build a responsive layout using CSS Flexbox properties.</p>
+            <div class="assignment-meta">
+              <span class="course-tag">CSS Advanced</span>
+              <span class="points">75 points</span>
+            </div>
+            <button class="start-btn" onclick="startAssignment('css-flexbox')">
+              Start Assignment
+            </button>
+          </div>
+
+          <div class="assignment-card">
+            <div class="assignment-header">
+              <h3>JavaScript Functions</h3>
+              <span class="due-date" id="due-date-3"></span>
+            </div>
+            <p>
+              Write JavaScript functions to handle form validation and user
+              interactions.
+            </p>
+            <div class="assignment-meta">
+              <span class="course-tag">JavaScript Fundamentals</span>
+              <span class="points">100 points</span>
+            </div>
+            <button class="start-btn" onclick="startAssignment('js-functions')">
+              Start Assignment
+            </button>
+          </div>
+        </section>
+
+        <!-- Completed Assignments -->
+        <section
+          id="completed-assignments"
+          class="assignments-section"
+          style="display: none"
+        >
+          <div class="assignment-card completed">
+            <div class="assignment-header">
+              <h3>HTML Tags Quiz</h3>
+              <span class="completed-date">Completed: Dec 10, 2024</span>
+            </div>
+            <p>Basic HTML tags and their purposes quiz.</p>
+            <div class="assignment-meta">
+              <span class="course-tag">HTML Basics</span>
+              <span class="score">Score: 95/100</span>
+            </div>
+            <button class="review-btn" onclick="reviewAssignment('html-quiz')">
+              Review
+            </button>
+          </div>
+
+          <div class="assignment-card completed">
+            <div class="assignment-header">
+              <h3>CSS Colors & Fonts</h3>
+              <span class="completed-date">Completed: Dec 8, 2024</span>
+            </div>
+            <p>Styling text and colors with CSS.</p>
+            <div class="assignment-meta">
+              <span class="course-tag">CSS Advanced</span>
+              <span class="score">Score: 88/100</span>
+            </div>
+            <button class="review-btn" onclick="reviewAssignment('css-colors')">
+              Review
+            </button>
+          </div>
+        </section>
+
+        <!-- Overdue Assignments -->
+        <section
+          id="overdue-assignments"
+          class="assignments-section"
+          style="display: none"
+        >
+          <div class="assignment-card overdue">
+            <div class="assignment-header">
+              <h3>HTML Forms Assignment</h3>
+              <span class="overdue-date">Overdue: Dec 12, 2024</span>
+            </div>
+            <p>Create interactive HTML forms with validation.</p>
+            <div class="assignment-meta">
+              <span class="course-tag">HTML Basics</span>
+              <span class="points">60 points</span>
+            </div>
+            <button
+              class="start-btn urgent"
+              onclick="startAssignment('html-forms')"
+            >
+              Start Now
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Assignment Modal -->
+    <div id="assignment-modal" class="modal" style="display: none">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title">Assignment Details</h2>
+        <div id="modal-body">
+          <!-- Assignment content will be loaded here -->
+        </div>
+        <div class="modal-actions">
+          <button class="submit-btn" onclick="submitAssignment()">
+            Submit Assignment
+          </button>
+          <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Tab switching functionality
+      function showTab(tabName) {
+        // Hide all sections
+        document.getElementById("pending-assignments").style.display = "none";
+        document.getElementById("completed-assignments").style.display = "none";
+        document.getElementById("overdue-assignments").style.display = "none";
+
+        // Remove active class from all tabs
+        const tabs = document.querySelectorAll(".tab-btn");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+
+        // Show selected tab and add active class
+        document.getElementById(tabName + "-assignments").style.display =
+          "block";
+        event.target.classList.add("active");
+      }
+
+      // Assignment interaction functions
+      function startAssignment(assignmentId) {
+        const modal = document.getElementById("assignment-modal");
+        const modalTitle = document.getElementById("modal-title");
+        const modalBody = document.getElementById("modal-body");
+
+        // Set assignment content based on ID
+        switch (assignmentId) {
+          case "html-structure":
+            modalTitle.textContent = "HTML Structure Assignment";
+            modalBody.innerHTML = `
+              <p>Create a complete HTML5 document with the following requirements:</p>
+              <ul>
+                <li>Proper DOCTYPE declaration</li>
+                <li>Semantic HTML elements (header, nav, main, footer)</li>
+                <li>Meta tags for SEO</li>
+                <li>Accessible form elements</li>
+              </ul>
+              <textarea placeholder="Write your HTML code here..." rows="15" style="width: 100%; margin-top: 20px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+            `;
+            break;
+          case "css-flexbox":
+            modalTitle.textContent = "CSS Flexbox Layout Assignment";
+            modalBody.innerHTML = `
+              <p>Create a responsive card layout using CSS Flexbox:</p>
+              <ul>
+                <li>Container with 3 cards in a row on desktop</li>
+                <li>Stack vertically on mobile devices</li>
+                <li>Equal height cards with proper spacing</li>
+                <li>Hover effects and transitions</li>
+              </ul>
+              <textarea placeholder="Write your CSS code here..." rows="15" style="width: 100%; margin-top: 20px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+            `;
+            break;
+          case "js-functions":
+            modalTitle.textContent = "JavaScript Functions Assignment";
+            modalBody.innerHTML = `
+              <p>Write JavaScript functions for form validation:</p>
+              <ul>
+                <li>Email validation function</li>
+                <li>Password strength checker</li>
+                <li>Real-time validation feedback</li>
+                <li>Form submission handler</li>
+              </ul>
+              <textarea placeholder="Write your JavaScript code here..." rows="15" style="width: 100%; margin-top: 20px; padding: 10px; border: 1px solid #ddd; border-radius: 5px;"></textarea>
+            `;
+            break;
+        }
+
+        modal.style.display = "block";
+      }
+
+      function reviewAssignment(assignmentId) {
+        alert(
+          "Review functionality for " +
+            assignmentId +
+            " will be implemented soon!"
+        );
+      }
+
+      function submitAssignment() {
+        // Get the assignment content from the textarea
+        const textarea = document.querySelector("#assignment-modal textarea");
+        const assignmentContent = textarea ? textarea.value : "";
+
+        // Get assignment title
+        const assignmentTitle =
+          document.getElementById("modal-title").textContent;
+
+        // Prepare email content
+        const subject = encodeURIComponent(
+          `Assignment Submission: ${assignmentTitle}`
+        );
+        const body = encodeURIComponent(
+          `Assignment: ${assignmentTitle}\n\nSubmitted Code:\n\n${assignmentContent}\n\nSubmitted by: Student\nDate: ${new Date().toLocaleString()}`
+        );
+
+        // Create mailto link
+        const mailtoLink = `mailto:victoradesinaa@gmail.com?subject=${subject}&body=${body}`;
+
+        // Open email client
+        window.location.href = mailtoLink;
+
+        // Mark assignment as pending
+        const submittedAssignments = JSON.parse(
+          localStorage.getItem("submittedAssignments") || "[]"
+        );
+        const assignmentId = assignmentTitle.toLowerCase().replace(/\s+/g, "-");
+        const submission = {
+          id: assignmentId,
+          title: assignmentTitle,
+          status: "pending",
+          submittedAt: new Date().getTime(),
+          content: assignmentContent,
+        };
+
+        // Remove any existing submission for this assignment
+        const filteredAssignments = submittedAssignments.filter(
+          (a) => a.id !== assignmentId
+        );
+        filteredAssignments.push(submission);
+        localStorage.setItem(
+          "submittedAssignments",
+          JSON.stringify(filteredAssignments)
+        );
+
+        // Schedule AI grading after 2 hours (7200000 ms)
+        setTimeout(() => {
+          gradeAssignment(assignmentId);
+        }, 7200000); // 2 hours in milliseconds
+
+        alert(
+          "Assignment submitted! Your email client has opened with the assignment details. The assignment is now pending review."
+        );
+        closeModal();
+
+        // Update UI immediately
+        updateAssignmentStatus();
+      }
+
+      function gradeAssignment(assignmentId) {
+        const submittedAssignments = JSON.parse(
+          localStorage.getItem("submittedAssignments") || "[]"
+        );
+        const assignment = submittedAssignments.find(
+          (a) => a.id === assignmentId
+        );
+
+        if (assignment) {
+          // Simulate AI grading (random score between 70-100)
+          const score = Math.floor(Math.random() * 31) + 70; // 70-100
+          assignment.status = "graded";
+          assignment.score = score;
+          assignment.gradedAt = new Date().getTime();
+
+          localStorage.setItem(
+            "submittedAssignments",
+            JSON.stringify(submittedAssignments)
+          );
+          updateAssignmentStatus();
+        }
+      }
+
+      function updateAssignmentStatus() {
+        const submittedAssignments = JSON.parse(
+          localStorage.getItem("submittedAssignments") || "[]"
+        );
+        const pendingAssignments = submittedAssignments.filter(
+          (a) => a.status === "pending"
+        );
+        const gradedAssignments = submittedAssignments.filter(
+          (a) => a.status === "graded"
+        );
+
+        // Update pending count
+        document.getElementById("pendingAssignments").textContent =
+          pendingAssignments.length;
+
+        // Update completed assignments section
+        const completedSection = document.getElementById(
+          "completed-assignments"
+        );
+        const existingCards = completedSection.querySelectorAll(
+          ".assignment-card.completed:not(.static)"
+        );
+        existingCards.forEach((card) => card.remove());
+
+        gradedAssignments.forEach((assignment) => {
+          const card = document.createElement("div");
+          card.className = "assignment-card completed";
+          card.innerHTML = `
+            <div class="assignment-header">
+              <h3>${assignment.title}</h3>
+              <span class="completed-date">Completed: ${new Date(
+                assignment.gradedAt
+              ).toLocaleDateString()}</span>
+            </div>
+            <p>Assignment submitted and graded.</p>
+            <div class="assignment-meta">
+              <span class="course-tag">Graded</span>
+              <span class="score">Score: ${assignment.score}/100</span>
+            </div>
+            <button class="review-btn" onclick="reviewAssignment('${
+              assignment.id
+            }')">
+              Review
+            </button>
+          `;
+          completedSection.appendChild(card);
+        });
+
+        // Show completed tab if there are graded assignments
+        if (gradedAssignments.length > 0) {
+          document.querySelector(
+            ".tab-btn[onclick=\"showTab('completed')\"]"
+          ).style.display = "inline-block";
+        }
+      }
+
+      function closeModal() {
+        document.getElementById("assignment-modal").style.display = "none";
+      }
+
+      // Logout functionality
+      function logout() {
+        localStorage.removeItem("currentUser");
+        window.location.href = "loginform.html";
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById("assignment-modal");
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      // Function to format date
+      function formatDate(date) {
+        const options = { year: "numeric", month: "short", day: "numeric" };
+        return date.toLocaleDateString("en-US", options);
+      }
+
+      // Function to get current date and set future dates
+      function setDynamicDates() {
+        const now = new Date();
+
+        // Assignment 1: Due in 3 days
+        const dueDate1 = new Date(now);
+        dueDate1.setDate(now.getDate() + 3);
+        document.getElementById("due-date-1").textContent =
+          "Due: " + formatDate(dueDate1);
+
+        // Assignment 2: Due in 5 days
+        const dueDate2 = new Date(now);
+        dueDate2.setDate(now.getDate() + 5);
+        document.getElementById("due-date-2").textContent =
+          "Due: " + formatDate(dueDate2);
+
+        // Assignment 3: Due in 7 days
+        const dueDate3 = new Date(now);
+        dueDate3.setDate(now.getDate() + 7);
+        document.getElementById("due-date-3").textContent =
+          "Due: " + formatDate(dueDate3);
+      }
+
+      // Call the function when page loads
+      window.onload = function () {
+        setDynamicDates();
+        updateAssignmentStatus();
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f7ff;
+  color: #222;
+}
+
+.overview {
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.overview-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.overview .user-info h3 {
+  color: #5a25d1;
+  margin-bottom: 0.3rem;
+}
+
+.overview .progress-section {
+  background-color: #f5f7ff;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  width: 250px;
+}
+
+.overview .progress-bar {
+  background-color: #e0e0e0;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.overview .progress-fill {
+  background: linear-gradient(90deg, #5a25d1, #007bff);
+  height: 10px;
+  border-radius: 5px;
+}
+
+.overview .lifelines {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.overview .lifelines img {
+  width: 35px;
+  height: 35px;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 768px) {
+  .overview-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .overview .progress-section {
+    width: 100%;
+  }
+}

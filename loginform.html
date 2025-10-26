@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Learn - Login</title>
+    <link rel="stylesheet" href="login.css" />
+  </head>
+  <body>
+    <div class="login-wrapper">
+      <!-- Left Section (Image) -->
+      <div class="login-image">
+        <img src="login img.png" alt="Learning Illustration" />
+      </div>
+
+      <!-- Right Section (Login Card) -->
+      <div class="login-box">
+        <div class="logo">
+          <img src="logo.png" alt="Quick Learn Logo" />
+        </div>
+
+        <h2>Welcome Back 👋</h2>
+        <p>Log in to continue your learning journey with <b>Quick Learn</b>.</p>
+
+        <form id="loginForm">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@gmail.com"
+            required
+          />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+
+          <button type="submit">Login</button>
+
+          <div class="register-link">
+            <p>
+              Don’t have an account?
+              <a href="registration.html">Register here</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Check if user already logged in
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (currentUser) window.location.href = "dashboard.html";
+
+      // Predefined users
+      const users = [
+        {
+          email: "user1@example.com",
+          password: "pass1",
+          name: "User One",
+          courses: [
+            { title: "HTML Basics", totalVideos: 20, watchedVideos: 15 },
+            { title: "CSS Advanced", totalVideos: 10, watchedVideos: 10 },
+          ],
+        },
+        {
+          email: "user2@example.com",
+          password: "pass2",
+          name: "User Two",
+          courses: [
+            { title: "HTML Basics", totalVideos: 20, watchedVideos: 15 },
+            { title: "CSS Advanced", totalVideos: 10, watchedVideos: 10 },
+          ],
+        },
+      ];
+
+      if (!localStorage.getItem("users")) {
+        localStorage.setItem("users", JSON.stringify(users));
+      }
+
+      // Handle login
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = emailInput.value;
+          const password = passwordInput.value;
+          const storedUsers = JSON.parse(localStorage.getItem("users"));
+          const user = storedUsers.find(
+            (u) => u.email === email && u.password === password
+          );
+
+          if (user) {
+            localStorage.setItem("currentUser", JSON.stringify(user));
+            window.location.href = "dashboard.html";
+          } else {
+            alert("Invalid email or password. Please try again.");
+          }
+        });
+
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+    </script>
+  </body>
+</html>

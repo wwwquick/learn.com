@@ -1,0 +1,409 @@
+my<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | Ongoing Courses</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 230px;
+        height: 100vh;
+        background-color: #fff;
+        border-right: 1px solid #ddd;
+        padding-top: 20px;
+      }
+
+      .sidebar img {
+        width: 120px;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 40px;
+      }
+
+      .sidebar ul li {
+        margin: 10px 0;
+      }
+
+      .sidebar ul li a {
+        display: block;
+        padding: 10px 20px;
+        color: #333;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+
+      .sidebar ul li a.active,
+      .sidebar ul li a:hover {
+        background-color: #431b99;
+        color: #fff;
+      }
+
+      /* Main content */
+      .main {
+        margin-left: 250px;
+        padding: 20px;
+      }
+
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #fff;
+        padding: 10px 20px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .top-nav h2 {
+        margin: 0;
+        font-size: 20px;
+        color: #333;
+      }
+
+      .logout {
+        color: #333;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      /* Tabs */
+      .tabs {
+        display: flex;
+        justify-content: center;
+        background-color: #fff;
+        padding: 15px;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .tab {
+        margin: 0 20px;
+        cursor: pointer;
+        color: #444;
+        font-weight: 500;
+      }
+
+      .tab.active {
+        color: #431b99;
+        border-bottom: 2px solid #431b99;
+        padding-bottom: 5px;
+      }
+
+      /* Ongoing Courses section */
+      .content {
+        padding: 30px;
+      }
+
+      .content h3 {
+        font-size: 24px;
+        margin-bottom: 20px;
+      }
+
+      .course-card {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 20px;
+        width: 350px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .course-card img {
+        width: 100%;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+
+      .course-card h4 {
+        margin: 0;
+        font-size: 18px;
+        color: #333;
+      }
+
+      .btn-view {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 8px 20px;
+        background-color: #431b99;
+        color: #fff;
+        border-radius: 5px;
+        text-decoration: none;
+      }
+
+      /* Floating chatbot */
+      .chatbot {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #9b59b6;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 30px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <img src="logo.png" alt="Ekiti State Logo" />
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="#" class="active">My Courses</a></li>
+        <li><a href="libary.html">Library</a></li>
+        <li><a href="assignments.html">Assignments</a></li>
+        <li><a href="seekhelp.html">Seek Open Help</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <div class="top-nav">
+        <h2>Ongoing Courses</h2>
+        <a href="#" class="logout">Logout</a>
+      </div>
+
+      <div class="tabs">
+        <div class="tab" onclick="showTab('pending')">Pending Courses</div>
+        <div class="tab active" onclick="showTab('ongoing')">
+          Ongoing Courses
+        </div>
+        <div class="tab" onclick="showTab('paused')">Paused Courses</div>
+        <div class="tab" onclick="showTab('completed')">Completed</div>
+      </div>
+
+      <div class="content">
+        <div id="ongoing-content">
+          <h3>Ongoing Courses</h3>
+
+          <div class="course-card">
+            <img src="learncard.png" alt="Full Stack Development" />
+            <h4>Full Stack Development</h4>
+            <a href="#" class="btn-view" onclick="showVideos()">View</a>
+          </div>
+        </div>
+
+        <div id="videos-section" style="display: none">
+          <h3>HTML Learning Lessons</h3>
+          <p>Complete each video to unlock the next one 🔓</p>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+              gap: 20px;
+            "
+          >
+            <div class="video-item" id="lesson1">
+              <h3>Lesson 1: HTML Crash Course</h3>
+              <iframe
+                id="video1"
+                src="https://www.youtube.com/embed/UB1O30fR-EE?enablejsapi=1"
+                width="400"
+                height="200"
+                title="Lesson 1"
+              ></iframe>
+            </div>
+            <div class="video-item locked" id="lesson2" style="display: none">
+              <h3>Lesson 2: HTML Full Course 🔒</h3>
+              <iframe
+                id="video2"
+                src="https://www.youtube.com/embed/qz0aGYrrlhU?enablejsapi=1"
+                width="400"
+                height="200"
+                title="Lesson 2"
+              ></iframe>
+            </div>
+            <div class="video-item locked" id="lesson3" style="display: none">
+              <h3>Lesson 3: Learn HTML in 12 Minutes 🔒</h3>
+              <iframe
+                id="video3"
+                src="https://www.youtube.com/embed/88PXJAA6szs?enablejsapi=1"
+                width="400"
+                height="200"
+                title="Lesson 3"
+              ></iframe>
+            </div>
+            <div class="video-item">
+              <h3>Lesson 4: HTML Basics Tutorial</h3>
+              <iframe
+                src="https://www.youtube.com/embed/bWPMSSsVdPk"
+                width="400"
+                height="200"
+              ></iframe>
+            </div>
+            <div class="video-item">
+              <h3>Lesson 5: HTML Elements Explained</h3>
+              <iframe
+                src="https://www.youtube.com/embed/l1EssrLxt7E"
+                width="400"
+                height="200"
+              ></iframe>
+            </div>
+            <div class="video-item">
+              <h3>Lesson 6: HTML5 in Depth</h3>
+              <iframe
+                src="https://www.youtube.com/embed/DPnqb74Smug"
+                width="400"
+                height="200"
+              ></iframe>
+            </div>
+            <div class="video-item">
+              <h3>Lesson 7: HTML Forms Tutorial</h3>
+              <iframe
+                src="https://www.youtube.com/embed/fNcJuPIZ2WE"
+                width="400"
+                height="200"
+              ></iframe>
+            </div>
+            <div class="video-item">
+              <h3>Lesson 8: HTML Tables Explained</h3>
+              <iframe
+                src="https://www.youtube.com/embed/6xwT9fSz3-M"
+                width="400"
+                height="200"
+              ></iframe>
+            </div>
+            <div class="video-item">
+              <h3>Lesson 9: HTML Semantic Tags</h3>
+              <iframe
+                src="https://www.youtube.com/embed/G3e-cpL7ofc"
+                width="400"
+                height="200"
+              ></iframe>
+            </div>
+            <div class="video-item">
+              <h3>Lesson 10: HTML Lists Tutorial</h3>
+              <iframe
+                src="https://www.youtube.com/embed/oYRda7UtuhA"
+                width="400"
+                height="200"
+              ></iframe>
+            </div>
+          </div>
+          <button
+            onclick="hideVideos()"
+            style="
+              margin-top: 20px;
+              padding: 10px 20px;
+              background-color: #c82333;
+              color: #fff;
+              border: none;
+              border-radius: 5px;
+              cursor: pointer;
+            "
+          >
+            Back to Courses
+          </button>
+        </div>
+
+        <div id="pending-content" style="display: none">
+          <h3>Pending Courses</h3>
+          <p>No pending courses at the moment.</p>
+        </div>
+
+        <div id="paused-content" style="display: none">
+          <h3>Paused Courses</h3>
+          <p>No paused courses at the moment.</p>
+        </div>
+
+        <div id="completed-content" style="display: none">
+          <h3>Completed Courses</h3>
+          <p>No completed courses at the moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chatbot">😎</div>
+    <script>
+      // Load YouTube IFrame API
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.body.appendChild(tag);
+
+      var players = {};
+
+      function onYouTubeIframeAPIReady() {
+        players.video1 = new YT.Player("video1", {
+          events: { onStateChange: onPlayerStateChange },
+        });
+        players.video2 = new YT.Player("video2", {
+          events: { onStateChange: onPlayerStateChange },
+        });
+        players.video3 = new YT.Player("video3", {
+          events: { onStateChange: onPlayerStateChange },
+        });
+      }
+
+      function onPlayerStateChange(event) {
+        // When a video finishes (state 0), unlock the next one
+        if (event.data === YT.PlayerState.ENDED) {
+          if (event.target.a.id === "video1") {
+            document.getElementById("lesson2").style.display = "block";
+            alert("Lesson 1 complete! Lesson 2 unlocked ✅");
+          }
+          if (event.target.a.id === "video2") {
+            document.getElementById("lesson3").style.display = "block";
+            alert("Lesson 2 complete! Lesson 3 unlocked ✅");
+          }
+        }
+      }
+
+      function showVideos() {
+        document.getElementById("ongoing-content").style.display = "none";
+        document.getElementById("videos-section").style.display = "block";
+      }
+
+      function hideVideos() {
+        document.getElementById("ongoing-content").style.display = "block";
+        document.getElementById("videos-section").style.display = "none";
+      }
+
+      function showTab(tab) {
+        // Hide all content sections
+        document.getElementById("ongoing-content").style.display = "none";
+        document.getElementById("videos-section").style.display = "none";
+        document.getElementById("pending-content").style.display = "none";
+        document.getElementById("paused-content").style.display = "none";
+        document.getElementById("completed-content").style.display = "none";
+
+        // Remove active class from all tabs
+        var tabs = document.querySelectorAll(".tab");
+        tabs.forEach(function (t) {
+          t.classList.remove("active");
+        });
+
+        // Show selected tab content and set active
+        if (tab === "ongoing") {
+          document.getElementById("ongoing-content").style.display = "block";
+          document.querySelector(".tab:nth-child(2)").classList.add("active");
+        } else if (tab === "pending") {
+          document.getElementById("pending-content").style.display = "block";
+          document.querySelector(".tab:nth-child(1)").classList.add("active");
+        } else if (tab === "paused") {
+          document.getElementById("paused-content").style.display = "block";
+          document.querySelector(".tab:nth-child(3)").classList.add("active");
+        } else if (tab === "completed") {
+          document.getElementById("completed-content").style.display = "block";
+          document.querySelector(".tab:nth-child(4)").classList.add("active");
+        }
+      }
+    </script>
+  </body>
+</html>

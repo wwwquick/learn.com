@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library | Student Dashboard</title>
+    <link rel="stylesheet" href="library.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="logo.png" alt="Logo" />
+        </div>
+
+        <nav class="menu">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="my course.html">My Courses</a>
+          <a href="libary.html" class="active">Library</a>
+          <a href="assignments.html">Assignments</a>
+          <a href="seekhelp.html">Seek Open Help</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="header">
+          <button class="logout-btn">Logout</button>
+        </header>
+
+        <!-- Tabs -->
+        <section class="tabs">
+          <button class="tab active">Books</button>
+          <button class="tab">Videos</button>
+          <button class="tab">Articles</button>
+          <button class="tab">Saved</button>
+
+          <div class="filters">
+            <input type="text" placeholder="Search" class="search-box" />
+            <select class="tag-filter">
+              <option>Select tag</option>
+              <option>frontend</option>
+              <option>backend</option>
+              <option>fullstack</option>
+              <option>design</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Library Items -->
+        <section class="library">
+          <div class="card">
+            <img src="book1.jpg" alt="Book Cover" />
+            <div class="card-body">
+              <h3>Setting Up Visual Studio Code</h3>
+              <p>Emmanuel Omosaku</p>
+              <div class="tags">
+                <span>front-end</span>
+                <span>back-end</span>
+                <span>fullstack</span>
+                <span>ide</span>
+              </div>
+              <button class="view-btn">View</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="book2.jpg" alt="Book Cover" />
+            <div class="card-body">
+              <h3>User Experience Design Fundamentals</h3>
+              <p>Elina Racholova</p>
+              <div class="tags">
+                <span>ux</span>
+                <span>design</span>
+              </div>
+              <button class="view-btn">View</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="book3.jpg" alt="Book Cover" />
+            <div class="card-body">
+              <h3>Learning SVG</h3>
+              <p>Stack Overflow Contributors</p>
+              <div class="tags">
+                <span>front-end</span>
+              </div>
+              <button class="view-btn">View</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

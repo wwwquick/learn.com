@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quick Learn - Seek Help</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="seekhelp.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="logo.png" alt="Quick learn" />
+          <h2>Smart Mind</h2>
+          <p><em>...QUICK GROWTH.....</em></p>
+        </div>
+
+        <nav class="menu">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="my course.html">My Courses</a>
+          <a href="libary.html">Library</a>
+          <a href="#">Assignments</a>
+          <a href="seekhelp.html" class="active">Seek Open Help</a>
+          <a href="#">Support</a>
+          <a href="#">Settings</a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="header">
+          <div>
+            <h1>📞 Seek Open Help</h1>
+            <p>Need assistance? We're here to help!</p>
+          </div>
+          <button class="logout-btn">Logout</button>
+        </header>
+
+        <!-- Help Section -->
+        <section class="help-section">
+          <h2>How Can We Help You?</h2>
+          <p>
+            If you're facing any issues with your courses, have questions about
+            the platform, or need technical support, don't hesitate to reach out
+            to our support team.
+          </p>
+
+          <div class="help-card">
+            <h3>Contact Support</h3>
+            <p>
+              Send us an email with your query, and we'll get back to you as
+              soon as possible.
+            </p>
+            <a href="mailto:victoradesinaa@gmail.com" class="help-btn"
+              >Email Support</a
+            >
+          </div>
+
+          <div class="help-card">
+            <h3>Contact Mentor on WhatsApp</h3>
+            <p>
+              Need immediate help? Chat with our mentor directly on WhatsApp for
+              quick assistance.
+            </p>
+            <a href="https://wa.me/07085534712" class="help-btn whatsapp-btn"
+              >WhatsApp Mentor</a
+            >
+          </div>
+
+          <div class="help-card">
+            <h3>What to Include in Your Email</h3>
+            <ul>
+              <li>Your full name and email address</li>
+              <li>A detailed description of your issue or question</li>
+              <li>Screenshots if applicable</li>
+              <li>The course or section you're having trouble with</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      // Logout functionality
+      function logout() {
+        localStorage.removeItem("currentUser");
+        window.location.href = "loginform.html";
+      }
+    </script>
+  </body>
+</html>

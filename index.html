@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Learn - Registration</title>
+    <link rel="stylesheet" href="register.css" />
+    <script>
+      // Redirect to registration page
+      window.location.href = "registration.html";
+    </script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-content">
+        <div class="logo">
+          <img src="logo.png" alt="Quick Learn Logo" width="40" height="40" />
+          <h2>Quick Learn</h2>
+        </div>
+        <nav>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#lessons">Lessons</a>
+          <a href="#progress">Progress</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="dashboard">
+      <aside class="sidebar">
+        <div class="sidebar-content">
+          <div class="user-info">
+            <h3>Welcome Back!</h3>
+            <p>HTML Learning Journey</p>
+          </div>
+          <div class="progress-section">
+            <h4>Program Completion</h4>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 5%"></div>
+            </div>
+            <p>5% Complete</p>
+          </div>
+          <div class="lifelines">
+            <img
+              src="pngwing.com (4).png"
+              alt="Lifelines"
+              width="30"
+              height="30"
+            />
+            <p>22 Lifelines Left</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="videos">
+          <div class="container">
+            <h2>HTML Learning Lessons</h2>
+            <p>Complete each video to unlock the next one 🔓</p>
+            <div class="video-grid">
+              <div class="video-item" id="lesson1">
+                <h3>Lesson 1: HTML Crash Course</h3>
+                <iframe
+                  id="video1"
+                  src="https://www.youtube.com/embed/UB1O30fR-EE?enablejsapi=1"
+                  width="400"
+                  height="200"
+                  title="Lesson 1"
+                ></iframe>
+              </div>
+              <div class="video-item locked" id="lesson2" style="display: none">
+                <h3>Lesson 2: HTML Full Course 🔒</h3>
+                <iframe
+                  id="video2"
+                  src="https://www.youtube.com/embed/qz0aGYrrlhU?enablejsapi=1"
+                  width="400"
+                  height="200"
+                  title="Lesson 2"
+                ></iframe>
+              </div>
+              <div class="video-item locked" id="lesson3" style="display: none">
+                <h3>Lesson 3: Learn HTML in 12 Minutes 🔒</h3>
+                <iframe
+                  id="video3"
+                  src="https://www.youtube.com/embed/88PXJAA6szs?enablejsapi=1"
+                  width="400"
+                  height="200"
+                  title="Lesson 3"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 4: HTML Basics Tutorial</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/bWPMSSsVdPk"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 5: HTML Elements Explained</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/l1EssrLxt7E"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 6: HTML5 in Depth</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/DPnqb74Smug"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 7: HTML Forms Tutorial</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/fNcJuPIZ2WE"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 8: HTML Tables Explained</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/6xwT9fSz3-M"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 9: HTML Semantic Tags</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/G3e-cpL7ofc"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 10: HTML Lists Tutorial</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/oYRda7UtuhA"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 11: HTML Links Tutorial</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/q4jPR-M0TAQ"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 12: HTML Images</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/x4OKqZ2kIx4"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 13: HTML Audio & Video</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/qDwdMDQ8oX4"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 14: HTML Forms Advanced</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/yY0P-vE9JWg"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 15: HTML Layout Techniques</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/W0EoaxKha5k"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 16: HTML Meta Tags</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/B5bKxA5QJbU"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 17: HTML Input Types</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/q6G2rQ9Q4Vg"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 18: HTML Headings and Paragraphs</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/kDyJN7qQETA"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 19: HTML Classes and IDs</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/nsQ8P4NV2h8"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 20: HTML Inline vs Block</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/HYi7KxY5PIs"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 21: HTML Attributes Explained</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/T4Qb_0bFJtk"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 22: HTML Divs and Spans</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/KqFAs5d3Yl8"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 23: HTML File Paths</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/N2GycEJzBeA"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 24: HTML Colors and Styles</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/wvcBh5QWj9g"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 25: HTML Comments</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/3R0W9Y6P6rE"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 26: HTML Boilerplate</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/mJgBOIoGihA"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 27: HTML Code Structure</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/yYxbK4QhMZQ"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 28: HTML Practice Project</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/Ke90Tje7VS0"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 29: HTML Tips for Beginners</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/G3e-cpL7ofc"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+              <div class="video-item">
+                <h3>Lesson 30: HTML Revision Lesson</h3>
+                <iframe
+                  src="https://www.youtube.com/embed/CduA0TULnow"
+                  width="400"
+                  height="200"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2023 Quick Learn. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      // Load YouTube IFrame API
+      var tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.body.appendChild(tag);
+
+      var players = {};
+
+      function onYouTubeIframeAPIReady() {
+        players.video1 = new YT.Player("video1", {
+          events: { onStateChange: onPlayerStateChange },
+        });
+        players.video2 = new YT.Player("video2", {
+          events: { onStateChange: onPlayerStateChange },
+        });
+        players.video3 = new YT.Player("video3", {
+          events: { onStateChange: onPlayerStateChange },
+        });
+      }
+
+      function onPlayerStateChange(event) {
+        // When a video finishes (state 0), unlock the next one
+        if (event.data === YT.PlayerState.ENDED) {
+          if (event.target.a.id === "video1") {
+            document.getElementById("lesson2").style.display = "block";
+            alert("Lesson 1 complete! Lesson 2 unlocked ✅");
+          }
+          if (event.target.a.id === "video2") {
+            document.getElementById("lesson3").style.display = "block";
+            alert("Lesson 2 complete! Lesson 3 unlocked ✅");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
